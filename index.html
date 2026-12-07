@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THREEZY — DJ · Austin, Texas</title>
+  <meta name="description" content="THREEZY is a DJ based in Austin, Texas. Listen to mixes, catch upcoming shows and book Threezy for your event." />
+  <meta name="theme-color" content="#06050a" />
+  <meta property="og:title" content="THREEZY — DJ · Austin, Texas" />
+  <meta property="og:description" content="Austin, TX DJ. Mixes, shows and bookings." />
+  <meta property="og:image" content="assets/img/threezy-hands-up.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "Threezy",
+    "description": "DJ based in Austin, Texas",
+    "foundingLocation": { "@type": "Place", "name": "Austin, Texas" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ═════════ HEADER / HUD BAR ═════════ -->
+  <header class="topbar">
+    <canvas class="circuit circuit--bar" aria-hidden="true"></canvas>
+    <a href="#top" class="topbar__brand" aria-label="Threezy home">
+      <img src="assets/img/logo-white.png" alt="Threezy" width="160" height="53" />
+    </a>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a href="#profile"><span>01</span>Profile</a>
+      <a href="#listen"><span>02</span>Listen</a>
+      <a href="#shows"><span>03</span>Shows</a>
+      <a href="#gallery"><span>04</span>Visuals</a>
+      <a href="#booking" class="nav__cta"><span>05</span>Book</a>
+    </nav>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ═════════ HERO ═════════ -->
+    <section class="hero" id="top">
+      <canvas class="circuit circuit--hero" aria-hidden="true"></canvas>
+
+      <div class="hero__grid">
+        <div class="hero__left">
+          <div class="hero__meta mono">
+            <span>AUSTIN, TX</span>
+            <span class="dim">30.2672°N / 97.7431°W</span>
+            <span class="gold">[ DJ ]</span>
+          </div>
+
+          <h1 class="hero__logo">
+            <img src="assets/img/logo-sticker.png" alt="THREEZY" width="1971" height="653" />
+          </h1>
+
+          <div class="binary mono" aria-label="Threezy in binary">
+            <span>01010100</span><span>01001000</span><span>01010010</span><span>01000101</span><span>01000101</span><span>01011010</span><span>01011001</span>
+          </div>
+
+          <div class="terminal mono" aria-live="off">
+            <div class="terminal__head"><span>~/threezy</span><span class="dim">tty.512</span></div>
+            <pre id="term" aria-hidden="true"></pre>
+            <p class="sr-only">Threezy — DJ out of Austin, Texas. Bookings open.</p>
+          </div>
+
+          <div class="hero__ctas">
+            <a href="#booking" class="btn btn--gold"><span>Book Threezy</span><i aria-hidden="true">→</i></a>
+            <a href="#listen" class="btn btn--ghost"><span>Listen</span><i aria-hidden="true">▶</i></a>
+          </div>
+        </div>
+
+        <div class="hero__right">
+          <figure class="frame frame--hero">
+            <img src="assets/img/threezy-hands-up.jpg" alt="Threezy behind the decks with both arms raised under pink and red lights" width="1800" height="1200" fetchpriority="high" />
+            <span class="frame__scan" aria-hidden="true"></span>
+            <figcaption class="frame__tag mono">SUBJECT: THREEZY <span class="dim">//</span> ID 3ZY-512</figcaption>
+            <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          </figure>
+
+          <div class="hud-chip mono" aria-hidden="true">
+            <div class="hud-chip__row"><b>OUTPUT</b><span>[CALIBRATING]</span></div>
+            <div class="meter"><i style="--v:.92"></i><i style="--v:.6"></i><i style="--v:.78"></i><i style="--v:.45"></i><i style="--v:.84"></i><i style="--v:.66"></i><i style="--v:.95"></i><i style="--v:.52"></i></div>
+            <div class="hud-chip__row dim"><span>GAIN +6dB</span><span>LOW END: MAX</span></div>
+          </div>
+
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+              <text><textPath href="#circ" textLength="486" lengthAdjust="spacing">BOOKINGS OPEN ✦ AUSTIN TEXAS ✦ SIGNAL STRONG ✦ </textPath></text>
+            </svg>
+            <span class="badge__core">3ZY</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__foot mono" aria-hidden="true">
+        <span>SCROLL TO DECODE</span>
+        <span class="ticks"></span>
+        <span class="dim">v.2026.12</span>
+      </div>
+    </section>
+
+    <!-- ═════════ MARQUEE ═════════ -->
+    <div class="marquee mono" aria-hidden="true">
+      <div class="marquee__track">
+        <span>LIVE DJ SETS</span><i>✦</i><span>AUSTIN, TEXAS</span><i>✦</i><span>BASS // ELECTRONIC</span><i>✦</i><span>CLUBS · FESTIVALS · WAREHOUSES</span><i>✦</i><span>SIGNAL ACQUIRED</span><i>✦</i>
+        <span>LIVE DJ SETS</span><i>✦</i><span>AUSTIN, TEXAS</span><i>✦</i><span>BASS // ELECTRONIC</span><i>✦</i><span>CLUBS · FESTIVALS · WAREHOUSES</span><i>✦</i><span>SIGNAL ACQUIRED</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ═════════ 01 PROFILE ═════════ -->
+    <section class="section" id="profile">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">01 //</span>
+        <h2 data-scramble>PROFILE</h2>
+        <span class="sec-head__rule"></span>
+        <span class="sec-head__status mono">[ STATUS: ONLINE ]</span>
+      </header>
+
+      <div class="profile">
+        <figure class="frame frame--portrait reveal">
+          <img src="assets/img/threezy-graffiti.jpg" alt="Threezy posing in front of a colorful graffiti wall, arms crossed with peace signs" width="1076" height="1500" loading="lazy" />
+          <span class="frame__scan" aria-hidden="true"></span>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <figcaption class="frame__tag mono">FIG.01 — FIELD UNIT, ATX</figcaption>
+        </figure>
+
+        <div class="profile__body">
+          <dl class="spec mono reveal">
+            <div><dt>ALIAS</dt><dd>THREEZY</dd></div>
+            <div><dt>BASE</dt><dd>AUSTIN, TX <span class="dim">// 512</span></dd></div>
+            <div><dt>CLASS</dt><dd>DJ / SELECTOR</dd></div>
+            <div><dt>SOUND</dt><dd>BASS · ELECTRONIC</dd></div>
+            <div><dt>STATUS</dt><dd class="gold">ACCEPTING BOOKINGS</dd></div>
+          </dl>
+
+          <p class="readout reveal">
+            Threezy is a DJ out of Austin, Texas, wiring together heavy low end,
+            glitched-out textures and big-room energy into sets built for the dance floor.
+            From warehouse floors to festival stages, every set is treated as a live transmission:
+            read the room, route the signal, push it until the walls hum.
+          </p>
+
+          <div class="readout-grid mono reveal" aria-hidden="true">
+            <div class="cell"><b>INPUT</b><span>CROWD.ENERGY</span></div>
+            <div class="cell"><b>PROCESS</b><span>LOW_END.BOOST()</span></div>
+            <div class="cell"><b>OUTPUT</b><span>DANCEFLOOR // MAX</span></div>
+            <div class="cell"><b>CHECKSUM</b><span class="gold">OK</span></div>
+          </div>
+
+          <div class="dotmatrix reveal" aria-hidden="true"><canvas id="dots"></canvas><span class="mono dim">DISPLAY_MOD // A0-03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ 02 LISTEN ═════════ -->
+    <section class="section section--alt" id="listen">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">02 //</span>
+        <h2 data-scramble>TRANSMISSIONS</h2>
+        <span class="sec-head__rule"></span>
+        <span class="sec-head__status mono">[ AUDIO-SIGNAL ]</span>
+      </header>
+
+      <div class="sc reveal">
+        <div class="sc__head mono">
+          <span><span class="led"></span> LIVE FEED <span class="dim">//</span> SOUNDCLOUD.COM/THREEZYAUDIO</span>
+          <a href="https://soundcloud.com/threezyaudio" target="_blank" rel="noopener" class="gold">OPEN ON SOUNDCLOUD ↗</a>
+        </div>
+        <iframe
+          title="Threezy on SoundCloud"
+          width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
+          src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/threezyaudio&color=%23e3b74c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      </div>
+
+      <!-- Swap each href for a specific mix link if wanted. -->
+      <div class="tx-grid">
+        <a class="tx reveal" href="https://soundcloud.com/threezyaudio" target="_blank" rel="noopener">
+          <div class="tx__top mono"><span>TX_01</span><span class="dim">LIVE SET</span></div>
+          <h3>Live Transmission</h3>
+          <canvas class="wave" data-seed="3"></canvas>
+          <div class="tx__foot mono"><span class="play">▶ PLAY</span><span class="dim">SOUNDCLOUD</span></div>
+        </a>
+        <a class="tx reveal" href="https://soundcloud.com/threezyaudio" target="_blank" rel="noopener">
+          <div class="tx__top mono"><span>TX_02</span><span class="dim">STUDIO MIX</span></div>
+          <h3>Circuit Breaker Mix</h3>
+          <canvas class="wave" data-seed="11"></canvas>
+          <div class="tx__foot mono"><span class="play">▶ PLAY</span><span class="dim">SOUNDCLOUD</span></div>
+        </a>
+        <a class="tx reveal" href="https://soundcloud.com/threezyaudio" target="_blank" rel="noopener">
+          <div class="tx__top mono"><span>TX_03</span><span class="dim">B2B SESSION</span></div>
+          <h3>Signal // Noise</h3>
+          <canvas class="wave" data-seed="27"></canvas>
+          <div class="tx__foot mono"><span class="play">▶ PLAY</span><span class="dim">SOUNDCLOUD</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═════════ 03 SHOWS ═════════ -->
+    <section class="section" id="shows">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">03 //</span>
+        <h2 data-scramble>UPCOMING</h2>
+        <span class="sec-head__rule"></span>
+        <span class="sec-head__status mono">[ SCHEDULE.LOG ]</span>
+      </header>
+      <!-- Shows are rendered from the SHOWS list at the top of js/main.js -->
+      <ol class="shows mono" id="shows-list"></ol>
+    </section>
+
+    <!-- ═════════ 04 GALLERY ═════════ -->
+    <section class="section section--alt" id="gallery">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">04 //</span>
+        <h2 data-scramble>VISUAL LOG</h2>
+        <span class="sec-head__rule"></span>
+        <span class="sec-head__status mono">[ 3 FILES ]</span>
+      </header>
+
+      <div class="gallery">
+        <figure class="shot shot--wide reveal">
+          <img src="assets/img/threezy-decks.jpg" alt="Threezy mixing on Pioneer DJ gear under purple stage lights" width="1800" height="1200" loading="lazy" />
+          <figcaption class="mono"><span>IMG_001</span><span class="dim">ON THE DECKS</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="assets/img/threezy-hands-up.jpg" alt="Threezy with arms raised mid-set under red and pink lights" width="1800" height="1200" loading="lazy" />
+          <figcaption class="mono"><span>IMG_002</span><span class="dim">PEAK HOUR</span></figcaption>
+        </figure>
+        <figure class="shot shot--tall reveal">
+          <img src="assets/img/threezy-graffiti.jpg" alt="Threezy standing in front of a graffiti wall" width="1076" height="1500" loading="lazy" />
+          <figcaption class="mono"><span>IMG_003</span><span class="dim">ATX, DAYLIGHT</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═════════ 05 BOOKING ═════════ -->
+    <section class="section booking" id="booking">
+      <header class="sec-head">
+        <span class="sec-head__idx mono">05 //</span>
+        <h2 data-scramble>BOOKING</h2>
+        <span class="sec-head__rule"></span>
+        <span class="sec-head__status mono">[ NOW BOOKING ]</span>
+      </header>
+
+      <div class="booking__grid">
+        <div class="booking__intro">
+          <p class="booking__big">Book Threezy for your <em>next event.</em></p>
+          <p class="booking__copy">Clubs, festivals, warehouse parties and private events. Send your date, venue and a few details, and Threezy will get back to you.</p>
+
+          <ul class="links mono">
+            <!-- Replace with real profiles -->
+            <li><a href="#" target="_blank" rel="noopener"><span>IG</span>Instagram<i>↗</i></a></li>
+            <li><a href="https://soundcloud.com/threezyaudio" target="_blank" rel="noopener"><span>SC</span>SoundCloud<i>↗</i></a></li>
+            <li><a href="#" id="email-link"><span>@</span>Email<i>↗</i></a></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="booking-form" novalidate>
+          <div class="form__head mono"><span>BOOKING REQUEST</span><span class="dim">* REQUIRED</span></div>
+          <label class="field"><span class="mono">01 / NAME *</span><input name="name" type="text" autocomplete="name" required /></label>
+          <label class="field"><span class="mono">02 / EMAIL *</span><input name="email" type="email" autocomplete="email" required /></label>
+          <div class="field-row">
+            <label class="field"><span class="mono">03 / EVENT DATE</span><input name="date" type="date" /></label>
+            <label class="field"><span class="mono">04 / CITY / VENUE</span><input name="venue" type="text" /></label>
+          </div>
+          <label class="field"><span class="mono">05 / DETAILS *</span><textarea name="message" rows="4" required placeholder="Event type, set length, budget…"></textarea></label>
+          <button class="btn btn--gold btn--full" type="submit"><span>Send Request</span><i aria-hidden="true">→</i></button>
+          <p class="form__status mono" id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═════════ FOOTER ═════════ -->
+  <footer class="footer">
+    <div class="footer__logo"><img src="assets/img/logo-white.png" alt="Threezy" width="1971" height="653" loading="lazy" /></div>
+    <div class="barcode" aria-hidden="true"></div>
+    <div class="footer__row mono">
+      <span>© <span id="year">2026</span> THREEZY</span>
+      <span class="dim">BASED IN AUSTIN, TEXAS</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+    <span class="vert mono" aria-hidden="true">TRANSMITTING FROM AUSTIN TX ✦ 512</span>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
