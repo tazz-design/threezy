@@ -2,8 +2,14 @@
    THREEZY — site config (edit these)
    ═══════════════════════════════════════════════ */
 
-// Booking requests open the visitor's email app addressed here.
-const BOOKING_EMAIL = "booking@example.com"; // TODO: real booking email
+// Booking inbox (shown as the Email link).
+const BOOKING_EMAIL = "ethanrwoody@gmail.com";
+
+// Web3Forms delivers booking-form submissions to the inbox tied to this key.
+// Get one free at https://web3forms.com using ethanrwoody@gmail.com, then paste it here.
+// Until it's set, the form falls back to opening the visitor's email app.
+const WEB3FORMS_KEY = ""; // TODO: paste access key
+const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2"; // Web3Forms' shared free sitekey
 
 // Upcoming shows. Leave empty to show the "no dates yet" panel.
 // Example: { date: "2027-01-17", city: "Austin, TX", venue: "Venue Name", tickets: "https://..." }
@@ -301,7 +307,31 @@ window.addEventListener("resize", drawWaves);
 document.getElementById("email-link").href = `mailto:${BOOKING_EMAIL}`;
 const form = document.getElementById("booking-form");
 const status = document.getElementById("form-status");
-form.addEventListener("submit", (e) => {
+const submitBtn = form.querySelector('button[type="submit"]');
+const captchaEl = document.getElementById("booking-captcha");
+let captchaToken = "";
+let captchaId = null;
+
+if (WEB3FORMS_KEY) {
+  window.onBookingCaptcha = () => {
+    captchaId = window.hcaptcha.render(captchaEl, {
+      sitekey: HCAPTCHA_SITEKEY,
+      theme: "dark",
+      size: window.innerWidth < 380 ? "compact" : "normal",
+      callback: (t) => { captchaToken = t; },
+      "expired-callback": () => { captchaToken = ""; },
+      "error-callback": () => { captchaToken = ""; },
+    });
+  };
+  const sc = document.createElement("script");
+  sc.src = "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&onload=onBookingCaptcha";
+  sc.async = true;
+  document.head.appendChild(sc);
+} else {
+  captchaEl.hidden = true;
+}
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
   let ok = true;
   form.querySelectorAll("[required]").forEach((f) => {
@@ -311,7 +341,44 @@ form.addEventListener("submit", (e) => {
   });
   if (!ok) { status.textContent = "> Please add your name, a valid email and some event details."; return; }
   const d = Object.fromEntries(new FormData(form));
-  const body = `Name: ${d.name}\nEmail: ${d.email}\nEvent date: ${d.date || "-"}\nCity / venue: ${d.venue || "-"}\n\n${d.message}`;
-  window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Booking request — " + d.name)}&body=${encodeURIComponent(body)}`;
-  status.textContent = "> Opening your email app with your request filled in. Just hit send.";
+
+  if (!WEB3FORMS_KEY) {
+    const body = `Name: ${d.name}\nEmail: ${d.email}\nEvent date: ${d.date || "-"}\nCity / venue: ${d.venue || "-"}\n\n${d.message}`;
+    window.location.href = `mailto:${BOOKING_EMAIL}?subject=${encodeURIComponent("Booking request — " + d.name)}&body=${encodeURIComponent(body)}`;
+    status.textContent = "> Opening your email app with your request filled in. Just hit send.";
+    return;
+  }
+  if (!captchaToken) { status.textContent = "> Please complete the captcha first."; return; }
+
+  submitBtn.disabled = true;
+  status.textContent = "> Sending…";
+  try {
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Booking request — ${d.name}`,
+        from_name: "Threezy website",
+        replyto: d.email,
+        name: d.name,
+        email: d.email,
+        "event date": d.date || "-",
+        "city / venue": d.venue || "-",
+        message: d.message,
+        botcheck: d.botcheck || "",
+        "h-captcha-response": captchaToken,
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || !json.success) throw new Error(json.message || "failed");
+    form.reset();
+    status.textContent = "> Request sent. Threezy will get back to you soon.";
+  } catch {
+    status.textContent = `> Something went wrong. Please email ${BOOKING_EMAIL} directly.`;
+  } finally {
+    submitBtn.disabled = false;
+    captchaToken = "";
+    if (captchaId !== null) window.hcaptcha.reset(captchaId);
+  }
 });

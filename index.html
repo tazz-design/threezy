@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@400;600;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 
   <script type="application/ld+json">
   {
@@ -64,10 +64,6 @@
           <h1 class="hero__logo">
             <img src="assets/img/logo-sticker.png" alt="THREEZY" width="1971" height="653" />
           </h1>
-
-          <div class="binary mono" aria-label="Threezy in binary">
-            <span>01010100</span><span>01001000</span><span>01010010</span><span>01000101</span><span>01000101</span><span>01011010</span><span>01011001</span>
-          </div>
 
           <div class="terminal mono" aria-live="off">
             <div class="terminal__head"><span>~/threezy</span><span class="dim">tty.512</span></div>
@@ -157,7 +153,6 @@
             <div class="cell"><b>INPUT</b><span>CROWD.ENERGY</span></div>
             <div class="cell"><b>PROCESS</b><span>LOW_END.BOOST()</span></div>
             <div class="cell"><b>OUTPUT</b><span>DANCEFLOOR // MAX</span></div>
-            <div class="cell"><b>CHECKSUM</b><span class="gold">OK</span></div>
           </div>
 
           <div class="dotmatrix reveal" aria-hidden="true"><canvas id="dots"></canvas><span class="mono dim">DISPLAY_MOD // A0-03</span></div>
@@ -181,7 +176,7 @@
         </div>
         <iframe
           title="Threezy on SoundCloud"
-          width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
+          width="100%" height="300" scrolling="no" frameborder="no" allow="autoplay" loading="lazy"
           src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/threezyaudio&color=%23e3b74c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false"></iframe>
         <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
       </div>
@@ -277,6 +272,8 @@
             <label class="field"><span class="mono">04 / CITY / VENUE</span><input name="venue" type="text" /></label>
           </div>
           <label class="field"><span class="mono">05 / DETAILS *</span><textarea name="message" rows="4" required placeholder="Event type, set length, budget…"></textarea></label>
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form__captcha" id="booking-captcha"></div>
           <button class="btn btn--gold btn--full" type="submit"><span>Send Request</span><i aria-hidden="true">→</i></button>
           <p class="form__status mono" id="form-status" role="status"></p>
         </form>
@@ -296,6 +293,6 @@
     <span class="vert mono" aria-hidden="true">TRANSMITTING FROM AUSTIN TX ✦ 512</span>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
 </body>
 </html>
